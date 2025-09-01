@@ -6,7 +6,7 @@ name: Build xdph (Nix)
 jobs:
   nix:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Clone repository
         uses: actions/checkout@v3
@@ -19,7 +19,8 @@ jobs:
       - name: Restore and save Nix store
         uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: 'nix-${{ runner.os }}-${{ hashFiles(''**/*.nix'', ''**/flake.lock'') }}'
+          primary-key: 'nix-${{ runner.os }}-${{ hashFiles(''**/*.nix'', ''**/flake.lock'')
+            }}'
           restore-prefixes-first-match: 'nix-${{ runner.os }}-'
           gc-max-store-size-linux: 1G
           purge: true
